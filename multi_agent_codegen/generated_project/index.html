@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv CS Daily</title>
+    <style>
+        /* Basic reset and typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        /* Layout structure */
+        .container {
+            display: grid;
+            grid-template-areas:
+                'header header'
+                'sidebar main';
+            grid-template-columns: 200px 1fr;
+            min-height: 100vh;
+        }
+        
+        header {
+            grid-area: header;
+            background-color: #1a237e;
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar {
+            grid-area: sidebar;
+            background-color: white;
+            padding: 1rem;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .main-content {
+            grid-area: main;
+            padding: 1rem;
+            background-color: white;
+        }
+        
+        /* Navigation styles */
+        .category-nav {
+            list-style: none;
+        }
+        
+        .category-nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-nav a {
+            display: block;
+            padding: 0.5rem;
+            color: #1a237e;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .category-nav a:hover {
+            background-color: #e8eaf6;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-areas:
+                    'header'
+                    'sidebar'
+                    'main';
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>arXiv CS Daily</h1>
+            <p>Browse latest computer science papers</p>
+        </header>
+        
+        <nav class="sidebar">
+            <h2>Categories</h2>
+            <ul class="category-nav">
+                <li><a href="#" data-category="cs.AI">Artificial Intelligence</a></li>
+                <li><a href="#" data-category="cs.CL">Computation and Language</a></li>
+                <li><a href="#" data-category="cs.CV">Computer Vision</a></li>
+                <li><a href="#" data-category="cs.LG">Machine Learning</a></li>
+                <li><a href="#" data-category="cs.CR">Cryptography and Security</a></li>
+                <li><a href="#" data-category="cs.DS">Data Structures and Algorithms</a></li>
+                <li><a href="#" data-category="cs.DB">Databases</a></li>
+                <li><a href="#" data-category="cs.NE">Neural and Evolutionary Computing</a></li>
+                <li><a href="#" data-category="cs.RO">Robotics</a></li>
+                <li><a href="#" data-category="cs.SE">Software Engineering</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <div class="paper-list">
+                <h2>Latest Papers</h2>
+                <div id="papers-container">
+                    <!-- Papers will be dynamically loaded here -->
+                    <p>Select a category to view papers</p>
+                </div>
+            </div>
+            
+            <div class="paper-detail" id="paper-detail-view" style="display: none;">
+                <button id="back-button">← Back to List</button>
+                <div id="paper-detail-content">
+                    <!-- Paper details will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // This will be implemented in a separate JavaScript file
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded - JavaScript functionality will be added');
+        });
+    </script>
+</body>
+</html>

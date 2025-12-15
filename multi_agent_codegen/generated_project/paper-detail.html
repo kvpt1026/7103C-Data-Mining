@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv CS Daily - Paper Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .paper-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .paper-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .paper-authors {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .paper-category {
+            background-color: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .paper-date {
+            color: #7f8c8d;
+        }
+
+        .paper-id {
+            font-family: monospace;
+            color: #3498db;
+        }
+
+        .paper-abstract {
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #3498db;
+        }
+
+        .paper-abstract-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .paper-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .paper-title {
+                font-size: 20px;
+            }
+            .paper-authors {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Papers</a>
+
+    <div class="paper-header">
+        <h1 class="paper-title" id="paper-title">Title of the Paper Will Appear Here</h1>
+        <div class="paper-authors" id="paper-authors">Authors will be listed here</div>
+        <div class="paper-meta">
+            <span class="paper-category" id="paper-category">cs.AI</span>
+            <span class="paper-date" id="paper-date">2023-10-15</span>
+            <span class="paper-id" id="paper-id">arXiv:2310.12345</span>
+        </div>
+    </div>
+
+    <div class="paper-abstract">
+        <div class="paper-abstract-title">Abstract</div>
+        <div id="paper-abstract">The abstract content will appear here. This is where the detailed summary of the paper's contents will be displayed.</div>
+    </div>
+
+    <div class="paper-actions">
+        <a href="#" class="action-btn" id="pdf-link">View PDF</a>
+        <a href="#" class="action-btn" id="arxiv-link">View on arXiv</a>
+        <button class="action-btn" id="copy-citation">Copy Citation</button>
+        <button class="action-btn" id="copy-bibtex">Copy BibTeX</button>
+    </div>
+
+    <script>
+        // This script will be populated dynamically based on the paper data
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get paper ID from URL
+            const params = new URLSearchParams(window.location.search);
+            const paperId = params.get('id');
+
+            if (paperId) {
+                // In a real implementation, this would fetch from arXiv API
+                // For now we'll just demonstrate with sample data
+                loadPaperDetails(paperId);
+            }
+        });
+
+        function loadPaperDetails(paperId) {
+            // This is a placeholder - in a real app this would fetch from arXiv API
+            // Sample data for demonstration
+            const sampleData = {
+                id: paperId,
+                title: "Attention Is All You Need",
+                authors: "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+                category: "cs.CL",
+                published: "2017-06-12",
+                abstract: "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+                pdfUrl: `https://arxiv.org/pdf/${paperId}.pdf`,
+                arxivUrl: `https://arxiv.org/abs/${paperId}`
+            };
+
+            // Populate the page with data
+            document.getElementById('paper-title').textContent = sampleData.title;
+            document.getElementById('paper-authors').textContent = sampleData.authors;
+            document.getElementById('paper-category').textContent = sampleData.category;
+            document.getElementById('paper-date').textContent = sampleData.published;
+            document.getElementById('paper-id').textContent = `arXiv:${sampleData.id}`;
+            document.getElementById('paper-abstract').textContent = sampleData.abstract;
+            document.getElementById('pdf-link').href = sampleData.pdfUrl;
+            document.getElementById('arxiv-link').href = sampleData.arxivUrl;
+
+            // Set up citation buttons
+            document.getElementById('copy-citation').addEventListener('click', () => {
+                const citation = `${sampleData.authors.split(',')[0]} et al. "${sampleData.title}" arXiv preprint ${sampleData.id} (${sampleData.published.substring(0,4)})`;
+                navigator.clipboard.writeText(citation).then(() => {
+                    alert('Citation copied to clipboard!');
+                });
+            });
+
+            document.getElementById('copy-bibtex').addEventListener('click', () => {
+                const bibtex = `@article{${sampleData.id},
+  title={${sampleData.title}},
+  author={${sampleData.authors}},
+  journal={arXiv preprint arXiv:${sampleData.id}},
+  year={${sampleData.published.substring(0,4)}}
+}`;
+                navigator.clipboard.writeText(bibtex).then(() => {
+                    alert('BibTeX entry copied to clipboard!');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
